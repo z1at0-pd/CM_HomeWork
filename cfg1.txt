@@ -1,0 +1,13 @@
+var baseprice = 0b111110100
+var fee = 0b1010
+var finalprice = ^[baseprice + fee]
+
+dict(
+  shopName = 'TeaDragon',
+  currency = 'EUR',
+  catalog = {
+    dict(name = 'Keemun', price = finalprice, tags = {'black'. 'china'. 'smoky'}).
+    dict(name = 'DianHong', price = 0b111110100, tags = {'black'. 'yunnan'})
+  },
+  maxPrice = ^[max(finalprice, 0b111110100)]
+)
